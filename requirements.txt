@@ -1,0 +1,9 @@
+# Inspect CSV structures and generate SQL schemas from column names
+pandas
+# Connect to PostgreSQL and  load records using COPY
+psycopg[binary]
+# Load database connection settings from a local .env file
+python-dotenv
+
+# automating tests
+pytest
