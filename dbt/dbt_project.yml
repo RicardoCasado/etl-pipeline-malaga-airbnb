@@ -1,0 +1,10 @@
+name: malaga_airbnb
+version: '1.0.0'
+config-version: 2
+profile: malaga_airbnb
+model-paths: ['models']
+
+models:
+  malaga_airbnb:
+    staging:
+      +materialized: view

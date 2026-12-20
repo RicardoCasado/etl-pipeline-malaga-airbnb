@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: listings
+        description: Original Inside Airbnb listings loaded by the Python pipeline.
+
+models:
+  - name: stg_listings
+    description: One row per listing in the loaded Inside Airbnb snapshot.
+    columns:
+      - name: listing_id
+        description: Inside Airbnb listing identifier.
+        data_tests:
+          - not_null
+          - unique
