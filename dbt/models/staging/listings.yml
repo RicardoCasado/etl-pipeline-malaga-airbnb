@@ -6,6 +6,8 @@ sources:
     tables:
       - name: listings
         description: Original Inside Airbnb listings loaded by the Python pipeline.
+      - name: calendar
+        description: Daily availability and stay restrictions loaded from Inside Airbnb.        
 
 models:
   - name: stg_listings

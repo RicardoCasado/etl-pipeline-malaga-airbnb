@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_calendar
+    description: One row per listing and calendar date.
+    columns:
+      - name: listing_id
+        data_tests:
+          - not_null
+      - name: calendar_date
+        data_tests:
+          - not_null
+      - name: is_available
+        data_tests:
+          - not_null
