@@ -1,0 +1,29 @@
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    working_dir: /workspace/etl
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /workspace/etl/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRBNB_PIPELINE_VENV: /home/airflow/pipeline-venv
+      POSTGRES_HOST: host.docker.internal
+      POSTGRES_PORT: "${POSTGRES_PORT:-5432}"
+      POSTGRES_DB: "${POSTGRES_DB:-malaga_airbnb}"
+      POSTGRES_USER: "${POSTGRES_USER:?Set POSTGRES_USER in .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      DBT_PG_HOST: host.docker.internal
+      DBT_PG_PORT: "${POSTGRES_PORT:-5432}"
+      DBT_PG_DATABASE: "${POSTGRES_DB:-malaga_airbnb}"
+      DBT_PG_USER: "${POSTGRES_USER:?Set POSTGRES_USER in .env}"
+      DBT_ENV_SECRET_PG_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - .:/workspace/etl
+      - airflow-state:/opt/airflow
+
+volumes:
+  airflow-state:
